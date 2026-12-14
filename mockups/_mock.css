@@ -1,0 +1,17 @@
+/* Shared styles for rough hero mockups only. Throwaway. */
+body { padding-bottom: 4rem; }
+.mock-tag { position: fixed; top: 0.6rem; right: 0.8rem; z-index: 200; background: #ef4444; color: #fff; font: 600 0.75rem 'JetBrains Mono', monospace; padding: 0.25rem 0.6rem; border-radius: 6px; }
+.wrap { max-width: 1040px; margin: 0 auto; padding: 3rem 1.5rem 0; }
+.lead { font-size: 1.2rem; color: var(--text-secondary); max-width: 58ch; margin-bottom: 1.5rem; }
+.lead strong { color: var(--text-primary); }
+.cta { display: inline-block; background: linear-gradient(135deg, var(--accent-cyan), var(--accent-purple)); color: #05070d; font-weight: 700; padding: 0.85rem 1.4rem; border-radius: 999px; text-decoration: none; }
+.muted { color: var(--text-muted); font-size: 0.9rem; }
+.card { background: var(--card-bg); border: 1px solid var(--card-border); border-radius: 16px; padding: 1.25rem; }
+.card h3 { font-size: 1.15rem; margin: 0.35rem 0; }
+.card p { color: var(--text-secondary); font-size: 0.95rem; }
+.step-no { font: 600 0.75rem 'JetBrains Mono', monospace; letter-spacing: 0.08em; text-transform: uppercase; }
+.sci { margin-top: 0.75rem; font-size: 0.8rem; color: var(--text-muted); }
+.sci em { color: var(--text-secondary); font-style: normal; }
+.c1 { color: var(--accent-cyan); } .c2 { color: var(--accent-purple); } .c3 { color: var(--accent-green); }
+.promise { display: flex; gap: 1.5rem; flex-wrap: wrap; margin: 1.5rem 0 2rem; color: var(--text-secondary); font-size: 0.95rem; }
+.promise span::before { content: '✓ '; color: var(--accent-green); font-weight: 700; }

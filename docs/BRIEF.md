@@ -2,7 +2,10 @@
 
 Written by Siluni, 12 Dec 2026.
 
-## Goal
+## Site goal (updated 12 Dec)
+The site is a friendly "Introduction to Computational Neuroscience": a guided tour through a few classic models (stop 1: one neuron firing; stop 2: what a spike is made of; stop 3: how neurons remember), with no jargon. The intro presents all three stops. **This round builds only the intro and stop 1**; stops 2 and 3 are shown as "coming soon".
+
+## Goal for stop 1
 A visitor understands the simple loop a neuron runs through, from start to finish:
 rest, collect incoming signals (which slowly leak away), reach the threshold, fire, reset, and back to rest.
 
@@ -19,7 +22,7 @@ Complete beginners. Assume no knowledge of computational neuroscience, maths, bi
 - One standard, reusable component for each of: charts, question boxes, hint boxes, chart controls and explanations (DRY).
 
 ## Non-goals
-- Complex neuroscience topics or models (Hodgkin-Huxley and Hopfield are out of scope for this round).
+- Building stops 2 and 3 (Hodgkin-Huxley, Hopfield) in this round.
 - Over-engineered design or interactions.
 
 ## References
