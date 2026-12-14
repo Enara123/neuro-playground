@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NeuroPlayground: component gallery</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="components.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.6.3/dist/chart.umd.min.js"></script>
+    <style>
+        main { max-width: 900px; margin: 2rem auto; padding: 0 1.25rem; }
+        .demo-label { font-family: 'JetBrains Mono', monospace; font-size: 0.75rem; color: var(--text-muted); margin: 2rem 0 0.5rem; }
+    </style>
+</head>
+<body>
+    <!--
+        Developer page: shows every shared component once, so changes to
+        components.js / components.css can be checked in one place.
+        Not linked from the site.
+    -->
+    <main id="gallery"></main>
+
+    <script src="simulations.js"></script>
+    <script src="components.js"></script>
+    <script>
+        const gallery = document.getElementById('gallery');
+        const label = text => {
+            const p = document.createElement('p');
+            p.className = 'demo-label';
+            p.textContent = text;
+            gallery.appendChild(p);
+        };
+
+        label('QuestionBox');
+        gallery.appendChild(NP.QuestionBox({
+            eyebrow: 'The neuron loop',
+            question: 'What makes a neuron fire?',
+            answer: 'It collects tiny signals until they add up past a <strong>tipping point</strong>, then it fires and starts again.',
+        }));
+
+        label('SliderControl + createChart');
+        const chartBox = document.createElement('div');
+        chartBox.className = 'np-chart';
+        const canvas = document.createElement('canvas');
+        chartBox.appendChild(canvas);
+
+        const chart = NP.createChart(canvas, {
+            series: [
+                { label: 'Charge', color: '#00f2fe', fill: true },
+                { label: 'Tipping point', color: '#ef4444', dashed: true },
+            ],
+            xLabel: 'Time',
+            yMin: -85,
+            yMax: 35,
+        });
+
+        const sim = new LIFSimulator();
+        const draw = input => {
+            const r = sim.run(150, 0.2, () => input);
+            NP.setChartData(chart, r.times.map(t => t.toFixed(0)), r.voltages, r.times.map(() => sim.params.v_th));
+        };
+
+        const slider = NP.SliderControl({
+            label: 'Input strength',
+            min: 0, max: 10, step: 0.1, value: 2.5,
+            format: v => v.toFixed(1),
+            hint: 'How many signals are arriving. Drag right to send more.',
+            onInput: draw,
+        });
+        gallery.appendChild(slider.el);
+        gallery.appendChild(chartBox);
+        draw(slider.value);
+
+        label('HintBox (single line)');
+        gallery.appendChild(NP.HintBox({
+            body: 'Drag <strong>Input strength</strong> slowly from 0. When does the first spike appear?',
+        }));
+
+        label('HintBox (steps)');
+        gallery.appendChild(NP.HintBox({
+            title: 'Experiment',
+            steps: ['Set the input to 1.5.', 'Now set it to 2.5.', 'What changed, and why?'],
+        }));
+
+        label('ExplanationBox');
+        gallery.appendChild(NP.ExplanationBox({
+            body: 'The line rises as signals pour in, but some charge always leaks away. Once it crosses the red line, the neuron <strong>fires</strong> and drops back down.',
+            key: [
+                { color: '#00f2fe', label: 'Blue line', text: 'the charge inside the neuron' },
+                { color: '#ef4444', label: 'Red dashes', text: 'the tipping point' },
+            ],
+        }));
+    </script>
+</body>
+</html>
