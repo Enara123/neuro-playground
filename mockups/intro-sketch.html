@@ -1,0 +1,104 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><title>Intro sketch: storyboard</title>
+<style>
+ body{margin:0;background:#f7f5ef;color:#222;font:15px/1.45 "Segoe Print","Comic Sans MS","Bradley Hand",cursive;padding:28px}
+ h1{font-size:26px;margin:0 0 4px} .sub{color:#666;margin:0 0 22px;font-size:14px}
+ .frame{border:2.5px solid #222;border-radius:10px;background:#fff;padding:16px;position:relative}
+ .row{display:grid;gap:18px} .lbl{font-weight:bold;margin:22px 0 8px;font-size:17px}
+ .note{color:#c0392b;font-size:13px} .cyan{color:#0a8ea0} .box{border:2px dashed #999;border-radius:8px;padding:8px}
+ .title{font-size:30px;font-weight:bold;line-height:1.1} .btn{display:inline-block;border:2px solid #222;border-radius:20px;padding:4px 14px;margin-top:10px}
+ .tag{display:inline-block;background:#e6f7f9;border:1.5px solid #0a8ea0;border-radius:6px;padding:1px 8px;font-size:13px;color:#0a8ea0}
+ .arrow{color:#0a8ea0;font-size:18px} .num{position:absolute;top:-12px;left:-12px;background:#222;color:#fff;border-radius:50%;width:26px;height:26px;text-align:center;line-height:26px;font-size:14px}
+ svg text{font-family:inherit}
+</style></head><body>
+<h1>Intro: sketch (ideas 1 + 2 + 4)</h1>
+<p class="sub">Rough storyboard, not the final look. Numbers show the order the visitor experiences things.</p>
+
+<!-- ============ LAYOUT ============ -->
+<div class="lbl">The layout (desktop). On a phone, the network moves under the title.</div>
+<div class="frame" style="display:grid;grid-template-columns:1fr 1fr;gap:18px">
+  <div>
+    <div class="tag">A friendly, hands-on guide</div>
+    <div class="title" style="margin:8px 0">Introduction to<br>Computational Neuroscience</div>
+    <div class="note">① title splits &amp; labels pop in (see below)</div>
+    <p style="margin:8px 0">One line only: <i>"Your brain computes with tiny cells called neurons. Let's play with them."</i></p>
+    <div style="font-size:13px">✓ no maths &nbsp; ✓ no biology &nbsp; ✓ ~5 min per stop</div>
+    <div class="btn">Start with one neuron →</div>
+  </div>
+  <div class="box">
+    <svg viewBox="0 0 320 200" width="100%">
+      <g stroke="#999" stroke-width="2" fill="none">
+        <path d="M40 40 L110 70 L190 50 L270 80"/><path d="M110 70 L150 130 L230 150 L280 120"/>
+        <path d="M60 150 L150 130"/><path d="M190 50 L230 150"/><path d="M40 40 L60 150"/>
+      </g>
+      <g fill="#fff" stroke="#222" stroke-width="2">
+        <circle cx="40" cy="40" r="10"/><circle cx="110" cy="70" r="12"/><circle cx="190" cy="50" r="10"/>
+        <circle cx="270" cy="80" r="10"/><circle cx="150" cy="130" r="14" stroke="#0a8ea0" stroke-width="3"/>
+        <circle cx="230" cy="150" r="10"/><circle cx="280" cy="120" r="9"/><circle cx="60" cy="150" r="10"/>
+      </g>
+      <circle cx="130" cy="100" r="4" fill="#0a8ea0"/><circle cx="210" cy="100" r="4" fill="#0a8ea0"/>
+      <text x="150" y="190" text-anchor="middle" font-size="13" fill="#0a8ea0">Click a neuron. This is how your brain talks.</text>
+      <path d="M186 140 l18 18 m0 0 l-3 -9 m3 9 l-9 -3" stroke="#c0392b" stroke-width="2" fill="none"/>
+    </svg>
+    <div class="note">② a live network: pulses drift around on their own</div>
+  </div>
+</div>
+<div class="frame" style="margin-top:14px;display:grid;grid-template-columns:repeat(3,1fr);gap:12px">
+  <div class="box"><b>Stop 1 · start here</b><br><span style="font-size:13px">[tiny animation]</span><br>When does a neuron fire?</div>
+  <div class="box" style="opacity:.6"><b>Stop 2 · soon</b><br><span style="font-size:13px">[tiny animation]</span><br>What is a "fire" made of?</div>
+  <div class="box" style="opacity:.6"><b>Stop 3 · soon</b><br><span style="font-size:13px">[tiny animation]</span><br>How do neurons remember?</div>
+  <div class="note" style="grid-column:1/-1">③ each card's picture explains it; the text shrinks to one line. Plays on hover (and once when it scrolls into view on phones)</div>
+</div>
+
+<!-- ============ IDEA 1 ============ -->
+<div class="lbl">① The title defuses itself (plays once, about 2 seconds after the page loads)</div>
+<div class="row" style="grid-template-columns:repeat(3,1fr)">
+  <div class="frame"><span class="num">a</span><div class="title" style="font-size:20px">Computational Neuroscience</div><p class="note">Page loads. Looks scary.</p></div>
+  <div class="frame"><span class="num">b</span><div class="title" style="font-size:20px">Computational &nbsp;&nbsp;&nbsp;&nbsp; Neuroscience</div><p class="note">The two words slide apart a little.</p></div>
+  <div class="frame"><span class="num">c</span><div class="title" style="font-size:20px">Computational &nbsp;&nbsp; Neuroscience</div>
+    <div style="display:flex;justify-content:space-between;margin-top:4px"><span class="tag">how it computes</span><span class="tag">the brain</span></div>
+    <p class="note">Labels pop up underneath, then a small line: <i>"= how your brain computes. Not scary."</i></p></div>
+</div>
+
+<!-- ============ IDEA 2 ============ -->
+<div class="lbl">② Click a neuron, and a wave spreads</div>
+<div class="row" style="grid-template-columns:repeat(3,1fr)">
+  <div class="frame"><span class="num">a</span>
+    <svg viewBox="0 0 200 110" width="100%"><g stroke="#999" stroke-width="2"><line x1="30" y1="30" x2="100" y2="55"/><line x1="100" y1="55" x2="170" y2="30"/><line x1="100" y1="55" x2="80" y2="95"/><line x1="100" y1="55" x2="160" y2="90"/></g>
+    <g fill="#fff" stroke="#222" stroke-width="2"><circle cx="30" cy="30" r="8"/><circle cx="100" cy="55" r="11"/><circle cx="170" cy="30" r="8"/><circle cx="80" cy="95" r="8"/><circle cx="160" cy="90" r="8"/></g>
+    <text x="118" y="64" font-size="20">👆</text></svg><p class="note">Visitor clicks a neuron.</p></div>
+  <div class="frame"><span class="num">b</span>
+    <svg viewBox="0 0 200 110" width="100%"><g stroke="#999" stroke-width="2"><line x1="30" y1="30" x2="100" y2="55"/><line x1="100" y1="55" x2="170" y2="30"/><line x1="100" y1="55" x2="80" y2="95"/><line x1="100" y1="55" x2="160" y2="90"/></g>
+    <g fill="#fff" stroke="#222" stroke-width="2"><circle cx="30" cy="30" r="8"/><circle cx="170" cy="30" r="8"/><circle cx="80" cy="95" r="8"/><circle cx="160" cy="90" r="8"/></g>
+    <circle cx="100" cy="55" r="13" fill="#bdf0f5" stroke="#0a8ea0" stroke-width="3"/>
+    <g fill="#0a8ea0"><circle cx="65" cy="42" r="4"/><circle cx="135" cy="42" r="4"/><circle cx="90" cy="75" r="4"/><circle cx="130" cy="72" r="4"/></g></svg>
+    <p class="note">It flashes ("fire!") and sends pulses along every connection.</p></div>
+  <div class="frame"><span class="num">c</span>
+    <svg viewBox="0 0 200 110" width="100%"><g stroke="#999" stroke-width="2"><line x1="30" y1="30" x2="100" y2="55"/><line x1="100" y1="55" x2="170" y2="30"/><line x1="100" y1="55" x2="80" y2="95"/><line x1="100" y1="55" x2="160" y2="90"/></g>
+    <g stroke="#0a8ea0" stroke-width="3" fill="#bdf0f5"><circle cx="30" cy="30" r="8"/><circle cx="170" cy="30" r="8"/><circle cx="160" cy="90" r="8"/></g>
+    <circle cx="80" cy="95" r="8" fill="#fff" stroke="#222" stroke-width="2"/><circle cx="100" cy="55" r="11" fill="#fff" stroke="#222" stroke-width="2"/></svg>
+    <p class="note">Some neighbours fire too and the wave spreads. Others don't: they didn't get <i>enough</i> signal. That's a teaser for stop 1.</p></div>
+</div>
+
+<!-- ============ IDEA 4 ============ -->
+<div class="lbl">③ Card previews (small loops, about 3 seconds each)</div>
+<div class="row" style="grid-template-columns:repeat(3,1fr)">
+  <div class="frame"><b>Stop 1</b>
+    <svg viewBox="0 0 200 70" width="100%"><g stroke="#222" stroke-width="2" fill="#fff"><circle cx="30" cy="35" r="20"/><circle cx="100" cy="35" r="20"/><circle cx="170" cy="35" r="20"/></g>
+    <rect x="11" y="45" width="38" height="9" fill="#bdf0f5"/><rect x="81" y="25" width="38" height="29" fill="#bdf0f5"/><circle cx="170" cy="35" r="22" fill="none" stroke="#0a8ea0" stroke-width="4"/>
+    <g stroke="#c0392b" stroke-dasharray="4 3"><line x1="8" y1="23" x2="52" y2="23"/><line x1="78" y1="23" x2="122" y2="23"/><line x1="148" y1="23" x2="192" y2="23"/></g>
+    <text x="170" y="40" text-anchor="middle" font-size="11" fill="#0a8ea0">fire!</text></svg>
+    <p class="note">The cell fills up, passes the red line, and sparks.</p></div>
+  <div class="frame"><b>Stop 2</b>
+    <svg viewBox="0 0 200 70" width="100%"><line x1="10" y1="35" x2="190" y2="35" stroke="#222" stroke-width="3"/>
+    <g stroke="#222" stroke-width="2" fill="#fff"><rect x="40" y="25" width="14" height="20"/><rect x="95" y="20" width="14" height="10"/><rect x="95" y="40" width="14" height="10"/><rect x="150" y="25" width="14" height="20"/></g>
+    <g fill="#0a8ea0"><circle cx="102" cy="15" r="3"/><circle cx="102" cy="56" r="3"/></g></svg>
+    <p class="note">Little doors in the cell wall open and close, and dots rush through.</p></div>
+  <div class="frame"><b>Stop 3</b>
+    <svg viewBox="0 0 200 70" width="100%"><g font-size="11"><text x="20" y="66">messy</text><text x="140" y="66">fixed!</text></g>
+    <g fill="#222"><rect x="15" y="8" width="8" height="8"/><rect x="31" y="8" width="8" height="8"/><rect x="23" y="24" width="8" height="8"/><rect x="39" y="16" width="8" height="8"/><rect x="15" y="40" width="8" height="8"/><rect x="39" y="40" width="8" height="8"/></g>
+    <text x="80" y="35" font-size="18" fill="#0a8ea0">→</text>
+    <g fill="#222"><rect x="140" y="8" width="8" height="8"/><rect x="164" y="8" width="8" height="8"/><rect x="140" y="16" width="8" height="8"/><rect x="164" y="16" width="8" height="8"/><rect x="140" y="24" width="32" height="8"/><rect x="140" y="32" width="8" height="8"/><rect x="164" y="32" width="8" height="8"/><rect x="140" y="40" width="8" height="8"/><rect x="164" y="40" width="8" height="8"/></g></svg>
+    <p class="note">A scrambled "H" tidies itself up.</p></div>
+</div>
+<p class="sub" style="margin-top:20px">Rule for all three: everything still works without the animations (reduced-motion users see the final frame).</p>
+</body></html>

@@ -1,0 +1,500 @@
+/* ============================================================
+   NeuroPlayground shared components (see components.js)
+   Every chapter uses these. The accent colour comes from --np-accent,
+   so a chapter can change it in one place.
+   ============================================================ */
+
+:root {
+    --np-accent: var(--accent-cyan);
+    --np-accent-rgb: var(--accent-cyan-rgb);
+    --np-radius: 12px;
+}
+
+/* ---------- QuestionBox ---------- */
+.np-question {
+    margin-bottom: 1.5rem;
+}
+.np-question__eyebrow {
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--np-accent);
+    margin-bottom: 0.4rem;
+}
+.np-question__title {
+    font-size: clamp(1.8rem, 4vw, 2.6rem);
+    font-weight: 700;
+    line-height: 1.15;
+    margin-bottom: 0.6rem;
+}
+.np-question__answer {
+    font-size: 1.1rem;
+    color: var(--text-secondary);
+    max-width: 60ch;
+}
+.np-question__answer strong {
+    color: var(--text-primary);
+}
+
+/* ---------- HintBox ---------- */
+.np-hint {
+    background: rgba(var(--np-accent-rgb), 0.05);
+    border: 1px dashed rgba(var(--np-accent-rgb), 0.3);
+    border-radius: var(--np-radius);
+    padding: 0.9rem 1.1rem;
+    margin: 1rem 0;
+    color: var(--text-secondary);
+    font-size: 0.95rem;
+}
+.np-hint__title {
+    font-weight: 600;
+    color: var(--np-accent);
+    margin-bottom: 0.3rem;
+}
+.np-hint__title::before {
+    content: '\1F4A1  '; /* light bulb */
+}
+.np-hint__steps {
+    padding-left: 1.25rem;
+    margin-top: 0.3rem;
+}
+.np-hint__steps li + li {
+    margin-top: 0.25rem;
+}
+.np-hint strong {
+    color: var(--text-primary);
+}
+
+/* ---------- ExplanationBox ---------- */
+.np-explain {
+    background: rgba(10, 15, 30, 0.4);
+    border-left: 3px solid var(--np-accent);
+    border-radius: 0 var(--np-radius) var(--np-radius) 0;
+    padding: 1rem 1.2rem;
+    margin: 1rem 0;
+}
+.np-explain__title {
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-bottom: 0.5rem;
+}
+.np-explain__body {
+    color: var(--text-secondary);
+    line-height: 1.6;
+}
+.np-explain__body strong {
+    color: var(--text-primary);
+}
+.np-explain__key {
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 0.5rem 1.5rem;
+    margin-top: 0.75rem;
+}
+.np-explain__key-item {
+    display: flex;
+    gap: 0.55rem;
+    align-items: flex-start;
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+}
+.np-explain__key-item strong {
+    color: var(--text-primary);
+}
+.np-explain__dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    flex-shrink: 0;
+    margin-top: 0.4rem;
+}
+
+/* ---------- SliderControl ---------- */
+.np-slider {
+    margin-bottom: 1.25rem;
+}
+.np-slider__label {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    font-size: 0.95rem;
+    font-weight: 500;
+    color: var(--text-primary);
+    margin-bottom: 0.5rem;
+}
+.np-slider__value {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.9rem;
+    color: var(--np-accent);
+}
+.np-slider__input {
+    width: 100%;
+    accent-color: var(--np-accent); /* Firefox and others */
+}
+.np-slider__input::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: var(--np-accent);
+    box-shadow: 0 0 10px var(--np-accent);
+    cursor: pointer;
+}
+.np-slider__input::-moz-range-thumb {
+    width: 20px;
+    height: 20px;
+    border: none;
+    border-radius: 50%;
+    background: var(--np-accent);
+    cursor: pointer;
+}
+.np-slider__hint {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    margin-top: 0.4rem;
+}
+
+/* ---------- Chart container ---------- */
+.np-chart {
+    position: relative;
+    height: 260px;
+    background: rgba(0, 0, 0, 0.15);
+    border: 1px solid var(--card-border);
+    border-radius: var(--np-radius);
+    padding: 0.75rem;
+}
+.np-chart--small {
+    height: 140px;
+}
+@media (max-width: 600px) {
+    .np-chart { height: 220px; }
+}
+
+/* ---------- NeuronView (neuron-view.js) ---------- */
+.np-neuron {
+    margin: 0;
+}
+.np-neuron__svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    overflow: visible;
+}
+.np-neuron__branch {
+    fill: none;
+    stroke: rgba(255, 255, 255, 0.16);
+    stroke-width: 5;
+    stroke-linecap: round;
+}
+.np-neuron__soma {
+    fill: rgba(7, 10, 19, 0.9);
+    stroke: rgba(var(--np-accent-rgb), 0.5);
+    stroke-width: 3;
+    transition: stroke 0.15s, filter 0.15s;
+}
+.np-neuron__soma.is-firing {
+    stroke: #ffffff;
+    filter: drop-shadow(0 0 18px var(--np-accent));
+}
+.np-neuron__level {
+    fill: rgba(var(--np-accent-rgb), 0.35);
+}
+.np-neuron__surface {
+    stroke: var(--np-accent);
+    stroke-width: 2;
+}
+.np-neuron__tip {
+    stroke: #ef4444;
+    stroke-width: 2;
+    stroke-dasharray: 6 4;
+}
+.np-neuron__next {
+    fill: rgba(7, 10, 19, 0.9);
+    stroke: rgba(255, 255, 255, 0.2);
+    stroke-width: 2;
+    transition: stroke 0.2s, filter 0.2s;
+}
+.np-neuron__next.is-receiving {
+    stroke: var(--np-accent);
+    filter: drop-shadow(0 0 10px var(--np-accent));
+}
+.np-neuron__signal {
+    fill: var(--np-accent);
+    filter: drop-shadow(0 0 4px var(--np-accent));
+}
+.np-neuron__pulse {
+    fill: #ffffff;
+    filter: drop-shadow(0 0 8px var(--np-accent));
+}
+.np-neuron__drop {
+    fill: rgba(var(--np-accent-rgb), 0.6);
+}
+.np-neuron__label {
+    fill: var(--text-muted);
+    font-size: 13px;
+    font-family: 'Outfit', sans-serif;
+}
+.np-neuron__label--center {
+    text-anchor: middle;
+}
+.np-neuron__label--tip {
+    fill: #fca5a5;
+}
+.np-neuron__label--fire {
+    fill: #ffffff;
+    font-size: 22px;
+    font-weight: 700;
+    opacity: 0;
+}
+/* Step bar */
+.np-neuron__steps {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    justify-content: center;
+    margin-bottom: 0.75rem;
+}
+.np-neuron__steps button {
+    font: inherit;
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid var(--card-border);
+    border-radius: 999px;
+    padding: 0.3rem 0.75rem;
+    cursor: pointer;
+    transition: all var(--transition-fast);
+}
+.np-neuron__steps button span {
+    display: inline-block;
+    width: 1.3em;
+    height: 1.3em;
+    line-height: 1.3em;
+    text-align: center;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.08);
+    font-size: 0.75rem;
+    margin-right: 0.2rem;
+}
+.np-neuron__steps button:hover { color: var(--text-primary); }
+.np-neuron__steps button.is-done { color: var(--text-secondary); }
+.np-neuron__steps button.is-done span { background: rgba(var(--np-accent-rgb), 0.25); }
+.np-neuron__steps button.is-current {
+    color: #05070d;
+    background: var(--np-accent);
+    border-color: var(--np-accent);
+    font-weight: 600;
+}
+.np-neuron__steps button.is-current span { background: rgba(0, 0, 0, 0.15); }
+
+/* Progress through the current phase */
+.np-neuron__progress {
+    height: 3px;
+    background: rgba(255, 255, 255, 0.06);
+    border-radius: 2px;
+    overflow: hidden;
+    margin: 0.5rem 0 0.9rem;
+}
+.np-neuron__progress div {
+    height: 100%;
+    width: 0;
+    background: var(--np-accent);
+}
+
+/* What is happening now */
+.np-neuron__caption {
+    min-height: 4.8em;
+    text-align: center;
+    color: var(--text-secondary);
+    font-size: 1.05rem;
+    max-width: 52ch;
+    margin: 0 auto;
+}
+.np-neuron__caption strong { color: var(--text-primary); }
+.np-neuron__phase {
+    display: block;
+    font: 600 0.75rem 'JetBrains Mono', monospace;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--np-accent);
+    margin-bottom: 0.3rem;
+}
+
+/* Play / back / next */
+.np-neuron__controls {
+    display: flex;
+    gap: 0.6rem;
+    justify-content: center;
+    margin-top: 1rem;
+}
+.np-neuron__controls .btn-primary {
+    width: auto;
+    min-width: 7.5rem;
+    background: var(--np-accent);
+    color: #05070d;
+}
+.np-neuron__controls button:disabled {
+    opacity: 0.35;
+    cursor: default;
+}
+
+/* Labels that matter in the current phase */
+.np-neuron__label { transition: fill 0.3s; }
+.np-neuron__label.is-highlight { fill: var(--text-primary); font-weight: 600; }
+.np-neuron__label--tip.is-highlight { fill: #fca5a5; }
+.np-neuron__controls button { white-space: nowrap; }
+@media (max-width: 600px) {
+    .np-neuron__label { font-size: 22px; }
+    .np-neuron__label--fire { font-size: 30px; }
+    .np-neuron__controls .btn-primary { min-width: 6rem; }
+    .np-neuron__controls button { padding: 0.6rem 0.8rem; }
+}
+
+/* ---------- TryView (try-view.js) ---------- */
+.np-try [hidden] { display: none !important; } /* some buttons set their own display */
+.np-try__chips {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    margin-bottom: 1rem;
+}
+.np-try__chip {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    border: 1px solid var(--card-border);
+    border-radius: 999px;
+    padding: 0.3rem 0.75rem;
+}
+.np-try__chip span {
+    display: inline-block;
+    width: 1.3em; height: 1.3em; line-height: 1.3em;
+    text-align: center;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.08);
+    font-size: 0.75rem;
+    margin-right: 0.2rem;
+}
+.np-try__chip.is-current { color: var(--np-accent); border-color: var(--np-accent); font-weight: 600; }
+.np-try__chip.is-done { color: var(--accent-green); border-color: rgba(var(--accent-green-rgb), 0.5); background: rgba(var(--accent-green-rgb), 0.08); }
+.np-try__chip.is-done span { background: var(--accent-green); color: #05070d; }
+
+.np-try__card {
+    min-height: 4.5rem;
+    margin-bottom: 0.75rem;
+}
+.np-try__label {
+    display: block;
+    font: 600 0.75rem 'JetBrains Mono', monospace;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--np-accent);
+    margin-bottom: 0.3rem;
+}
+.np-try__task { font-size: 1.05rem; color: var(--text-secondary); }
+.np-try__task strong, .np-try__hint strong, .np-try__insight strong { color: var(--text-primary); }
+.np-try__hint {
+    margin-top: 0.6rem;
+    color: #fde68a;
+    font-size: 0.95rem;
+}
+.np-try__hint::before { content: '💡 '; }
+.np-try__insight {
+    margin-top: 0.5rem;
+    display: inline-block;
+    background: rgba(var(--accent-green-rgb), 0.07);
+    border: 1px solid rgba(var(--accent-green-rgb), 0.3);
+    border-radius: var(--np-radius);
+    padding: 0.4rem 0.8rem;
+    font-size: 0.95rem;
+    color: var(--text-secondary);
+    animation: np-pop 0.35s ease;
+}
+@keyframes np-pop { from { transform: scale(0.97); opacity: 0; } to { transform: none; opacity: 1; } }
+.np-try__next {
+    border-color: var(--accent-green);
+    color: var(--accent-green);
+    animation: np-pop 0.35s ease, np-glow 1.6s ease-in-out 0.4s infinite;
+}
+@keyframes np-glow { 50% { box-shadow: 0 0 16px rgba(var(--accent-green-rgb), 0.45); } }
+
+.np-try__quiz { display: grid; gap: 0.5rem; margin-top: 0.75rem; }
+.np-try__option {
+    font: inherit;
+    text-align: left;
+    color: var(--text-primary);
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid var(--card-border);
+    border-radius: 10px;
+    padding: 0.6rem 0.9rem;
+    cursor: pointer;
+}
+.np-try__option:hover:not(:disabled) { border-color: var(--np-accent); }
+.np-try__option.is-correct { border-color: var(--accent-green); background: rgba(var(--accent-green-rgb), 0.1); }
+.np-try__option.is-correct::after { content: '  ✓'; color: var(--accent-green); }
+.np-try__option.is-wrong { border-color: #ef4444; opacity: 0.7; }
+.np-try__option:disabled { cursor: default; }
+
+.np-try__monitor {
+    position: relative;
+    height: 220px;
+    background: rgba(0, 0, 0, 0.2);
+    border: 1px solid var(--card-border);
+    border-radius: var(--np-radius);
+    overflow: hidden;
+}
+.np-try__monitor canvas { display: block; width: 100%; height: 100%; }
+
+.np-try__bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    margin-top: 1rem;
+}
+.np-try__send {
+    font: inherit;
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: #05070d;
+    background: var(--np-accent);
+    border: none;
+    border-radius: 999px;
+    padding: 0.9rem 2rem;
+    cursor: pointer;
+    box-shadow: 0 0 20px rgba(var(--np-accent-rgb), 0.35);
+    touch-action: manipulation; /* no double-tap zoom on phones */
+    user-select: none;
+}
+.np-try__send.is-pressed { animation: np-press 0.18s ease; }
+@keyframes np-press { 50% { transform: scale(0.94); box-shadow: 0 0 30px rgba(var(--np-accent-rgb), 0.7); } }
+.np-try__stats { color: var(--text-secondary); font-size: 0.95rem; }
+.np-try__stats strong { color: var(--text-primary); font-family: 'JetBrains Mono', monospace; }
+.np-try__stats { margin-left: auto; }
+.np-try__send kbd {
+    font: 500 0.7rem 'JetBrains Mono', monospace;
+    border: 1px solid rgba(5, 7, 13, 0.35);
+    border-radius: 4px;
+    padding: 0.05rem 0.35rem;
+    margin-left: 0.4rem;
+    vertical-align: middle;
+    opacity: 0.7;
+}
+@media (hover: none) { .np-try__send kbd { display: none; } }
+.np-try__replay { height: 220px; margin: 0.75rem 0; }
+.np-try__replay canvas { display: block; width: 100%; height: 100%; }
+.np-try__finish { margin-top: 1.25rem; }
+@media (max-width: 600px) {
+    .np-try__send { width: 100%; }
+    .np-try__monitor { height: 200px; }
+    .np-try__next { width: 100%; }
+    .np-try__stats { margin-left: 0; }
+    .np-try__replay { height: 190px; }
+}

@@ -1,0 +1,28 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><link rel="stylesheet" href="../style.css"><link rel="stylesheet" href="_mock.css"><title>Hero B: try it first</title></head><body><div class="mock-tag">ROUGH MOCKUP B</div><header><div class="logo-container"><div class="logo-icon">Ψ</div><div class="logo-text">NeuroPlayground</div></div></header>
+<main class="wrap">
+  <div style="display:grid;grid-template-columns:1.1fr 0.9fr;gap:2.5rem;align-items:center">
+    <div>
+      <p class="step-no c1">Learn the brain by poking it</p>
+      <h1 class="welcome-title" style="font-size:clamp(2.2rem,5vw,3.2rem);margin:0.5rem 0 1rem">Your brain runs on 86 billion tiny decision-makers.</h1>
+      <p class="lead">Each one is a <strong>neuron</strong>: a cell that listens to its neighbours and decides, again and again, whether to pass a signal on. This site lets you play with simple versions of them until it clicks. No jargon, no equations up front.</p>
+      <p class="muted">Try it now: tap the neuron →</p>
+    </div>
+    <div class="card" style="text-align:center;padding:2rem">
+      <svg viewBox="0 0 220 220" width="220" height="220" aria-hidden="true">
+        <circle cx="110" cy="110" r="80" fill="rgba(7,10,19,.9)" stroke="#00f2fe" stroke-width="3"/>
+        <clipPath id="c"><circle cx="110" cy="110" r="77"/></clipPath>
+        <rect x="30" y="140" width="160" height="80" fill="rgba(0,242,254,.35)" clip-path="url(#c)"/>
+        <line x1="22" y1="80" x2="198" y2="80" stroke="#ef4444" stroke-width="2" stroke-dasharray="6 4"/>
+        <text x="110" y="70" fill="#fca5a5" font-size="12" text-anchor="middle">tipping point</text>
+      </svg>
+      <p style="margin-top:0.75rem;font-weight:600">Tap to send a signal</p>
+      <p class="muted">Tap fast enough and it fires. Too slow, and it leaks away.</p>
+    </div>
+  </div>
+  <h2 style="margin:3rem 0 1rem;font-size:1.2rem">Where you'll go next</h2>
+  <ol style="color:var(--text-secondary);line-height:2;padding-left:1.2rem">
+    <li><strong style="color:var(--text-primary)">One neuron:</strong> when does it fire? <span class="muted">(leaky integrate-and-fire)</span></li>
+    <li><strong style="color:var(--text-primary)">Inside the fire:</strong> what is a pulse made of? <span class="muted">(Hodgkin–Huxley)</span></li>
+    <li><strong style="color:var(--text-primary)">Many neurons:</strong> how do they remember? <span class="muted">(Hopfield network)</span></li>
+  </ol>
+</main></body></html>

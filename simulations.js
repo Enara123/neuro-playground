@@ -69,6 +69,46 @@ class LIFSimulator {
 
         return { times, voltages, currents, spikes };
     }
+
+    // ------------------------------------------------------------------
+    // Live, step-by-step mode (used by the animated neuron)
+    // ------------------------------------------------------------------
+
+    /** Put the neuron back at rest. */
+    reset() {
+        this.v = this.params.v_rest;
+        this.refractoryLeft = 0;
+    }
+
+    /**
+     * Advance the neuron by one time step.
+     * @param {number} dt    Time step (ms)
+     * @param {number} I     Steady input current during this step (nA)
+     * @param {number} kick  Instant voltage jump from signals arriving this step (mV)
+     * @returns {boolean}    true if the neuron fired during this step
+     */
+    step(dt, I = 0, kick = 0) {
+        if (this.v === undefined) this.reset();
+        const p = this.params;
+
+        if (this.refractoryLeft > 0) {
+            // Just fired: briefly ignores input while it recovers
+            this.refractoryLeft -= dt;
+            this.v = p.v_reset;
+            return false;
+        }
+
+        // Same equation as run(): leak back towards rest, plus input
+        const tau_m = p.r_m * p.c_m;
+        this.v += ((-(this.v - p.v_rest) + p.r_m * I) / tau_m) * dt + kick;
+
+        if (this.v >= p.v_th) {
+            this.v = p.v_reset;
+            this.refractoryLeft = p.t_ref;
+            return true;
+        }
+        return false;
+    }
 }
 
 // ============================================================================

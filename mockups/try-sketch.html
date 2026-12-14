@@ -1,0 +1,72 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><title>Now you try: storyboard</title>
+<style>
+ body{margin:0;background:#f7f5ef;color:#222;font:15px/1.45 "Segoe Print","Comic Sans MS","Bradley Hand",cursive;padding:28px}
+ h1{font-size:26px;margin:0 0 4px}.sub{color:#666;margin:0 0 18px;font-size:14px}
+ .frame{border:2.5px solid #222;border-radius:10px;background:#fff;padding:14px;position:relative}
+ .row{display:grid;gap:18px}.lbl{font-weight:bold;margin:22px 0 8px;font-size:17px}
+ .note{color:#c0392b;font-size:13px;margin:6px 0 0}.num{position:absolute;top:-12px;left:-12px;background:#222;color:#fff;border-radius:50%;width:26px;height:26px;text-align:center;line-height:26px;font-size:14px}
+ .ms{display:flex;gap:10px;flex-wrap:wrap;font-size:13px}.ms span{border:1.5px solid #999;border-radius:14px;padding:1px 9px}.ms .ok{border-color:#1a9c5b;color:#1a9c5b;background:#eafaf1}.ms .cur{border-color:#0a8ea0;color:#0a8ea0;font-weight:bold}
+ .btn{display:inline-block;border:2.5px solid #0a8ea0;border-radius:24px;padding:6px 18px;color:#0a8ea0;font-weight:bold}
+ .tip{background:#fffbe6;border:1.5px dashed #d4a017;border-radius:8px;padding:6px 10px;font-size:13px;margin-top:8px}
+ .q{border:1.5px solid #222;border-radius:8px;padding:4px 10px;margin:4px 0;font-size:13px}.q.right{border-color:#1a9c5b;background:#eafaf1}
+ svg text{font-family:inherit}
+</style></head><body>
+<h1>"Now you try": sketch (ideas 1 + 2 + 3 + 4)</h1>
+<p class="sub">Rough storyboard. You drive the neuron by tapping, a live monitor shows what happens, and missions turn it into a short game.</p>
+
+<div class="lbl">The layout</div>
+<div class="frame">
+  <b style="font-size:18px">Now you try</b> <span style="font-size:13px;color:#666">: you are the signals now.</span>
+  <div class="ms" style="margin:10px 0"><span class="cur">① Make it fire</span><span>② Slowest fire</span><span>③ Predict</span><span>④ Fastest fire</span></div>
+  <svg viewBox="0 0 700 170" width="100%">
+    <rect x="0" y="0" width="700" height="170" rx="10" fill="#f2f8f9" stroke="#999"/>
+    <rect x="0" y="34" width="700" height="10" fill="#fde2e2"/><text x="10" y="30" font-size="12" fill="#c0392b">tipping point</text>
+    <text x="10" y="160" font-size="12" fill="#666">resting</text><line x1="0" y1="140" x2="700" y2="140" stroke="#bbb" stroke-dasharray="3 4"/>
+    <path d="M0 140 L90 140 L95 122 L120 135 L150 140 L200 140 L205 122 L215 110 L240 128 L280 140 L330 140 L335 122 L345 104 L355 86 L365 66 L372 40 L374 12 L376 150 L390 140 L430 140 L435 120 L443 100 L452 80 L460 58 L466 40 L468 12 L470 150 L484 140 L700 140" fill="none" stroke="#0a8ea0" stroke-width="3"/>
+    <text x="368" y="12" font-size="16">⚡</text><text x="462" y="12" font-size="16">⚡</text>
+    <text x="100" y="112" font-size="11" fill="#666">a tap</text><text x="225" y="100" font-size="11" fill="#666">leaks away…</text>
+    <path d="M680 80 l14 0 m-6 -6 l6 6 l-6 6" stroke="#666" stroke-width="2" fill="none"/><text x="610" y="74" font-size="11" fill="#666">scrolls this way</text>
+  </svg>
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-top:10px">
+    <span class="btn" style="font-size:18px;padding:10px 30px">⚡ Send a signal</span>
+    <span style="font-size:14px">fires: <b>2</b> &nbsp;·&nbsp; fires per second: <b>0.8</b></span>
+  </div>
+  <p class="note">Big button (or spacebar). On phones it sits right under the monitor so it's easy to reach with a thumb. No numbers on the monitor, only plain labels.</p>
+</div>
+
+<div class="lbl">The flow</div>
+<div class="row" style="grid-template-columns:repeat(3,1fr)">
+  <div class="frame"><span class="num">1</span><b>Start</b>
+    <svg viewBox="0 0 200 70" width="100%"><rect width="200" height="70" rx="6" fill="#f2f8f9"/><rect y="12" width="200" height="5" fill="#fde2e2"/><line x1="0" y1="58" x2="200" y2="58" stroke="#0a8ea0" stroke-width="2.5"/></svg>
+    <div class="tip">👆 Tap <b>Send a signal</b> to give the neuron a nudge.</div>
+    <p class="note">A flat line and one clear prompt. Mission ① is highlighted.</p></div>
+  <div class="frame"><span class="num">2</span><b>Slow taps</b>
+    <svg viewBox="0 0 200 70" width="100%"><rect width="200" height="70" rx="6" fill="#f2f8f9"/><rect y="12" width="200" height="5" fill="#fde2e2"/><path d="M0 58 L30 58 L33 46 L60 58 L90 58 L93 46 L120 58 L150 58 L153 46 L180 58 L200 58" stroke="#0a8ea0" stroke-width="2.5" fill="none"/></svg>
+    <div class="tip">Each tap adds a little, but it leaks away. Try tapping <b>faster</b>!</div>
+    <p class="note">The hint appears automatically after about 4 taps without a fire.</p></div>
+  <div class="frame"><span class="num">3</span><b>Fast taps → ⚡</b>
+    <svg viewBox="0 0 200 70" width="100%"><rect width="200" height="70" rx="6" fill="#f2f8f9"/><rect y="12" width="200" height="5" fill="#fde2e2"/><path d="M0 58 L40 58 L44 48 L50 40 L56 30 L62 20 L64 4 L66 64 L74 58 L200 58" stroke="#0a8ea0" stroke-width="2.5" fill="none"/><text x="58" y="10" font-size="12">⚡</text></svg>
+    <div class="ms"><span class="ok">✓ Make it fire</span></div>
+    <div class="tip">🎉 <b>It fired!</b> Signals have to add up faster than they leak.</div></div>
+</div>
+<div class="row" style="grid-template-columns:repeat(3,1fr);margin-top:22px">
+  <div class="frame"><span class="num">4</span><b>Mission ②: slowest fire</b>
+    <div class="tip">Make it fire while tapping <b>as slowly as you can</b>.</div>
+    <div style="font-size:13px;margin-top:6px">Your slowest fire: <b>1 tap every 0.4 s</b></div>
+    <p class="note">It completes once they find the edge. Insight: "Too slow, and the leak wins every time. That edge is the tipping point in action."</p></div>
+  <div class="frame"><span class="num">5</span><b>Mission ③: predict</b>
+    <p style="font-size:13px;margin:4px 0">If signals come <b>twice as fast</b>, what happens?</p>
+    <div class="q">a) the fires get bigger</div><div class="q right">b) it fires more often ✓</div><div class="q">c) nothing changes</div>
+    <p class="note">Pick an answer, then try it. Every ⚡ is the same height: only how often changes. (The brain's way of saying "stronger".)</p></div>
+  <div class="frame"><span class="num">6</span><b>Mission ④: fastest fire</b>
+    <svg viewBox="0 0 200 70" width="100%"><rect width="200" height="70" rx="6" fill="#f2f8f9"/><rect y="12" width="200" height="5" fill="#fde2e2"/><path d="M0 58 L10 30 L12 4 L14 64 L24 64 L34 30 L36 4 L38 64 L48 64 L58 30 L60 4 L62 64 L72 64 L82 30 L84 4 L86 64 L200 64" stroke="#0a8ea0" stroke-width="2.5" fill="none"/><text x="14" y="52" font-size="9" fill="#c0392b">rest</text><text x="38" y="52" font-size="9" fill="#c0392b">rest</text></svg>
+    <div class="tip">However fast you tap, there's a gap: it <b>needs a short rest</b> after every fire.</div></div>
+</div>
+
+<div class="lbl">The finish</div>
+<div class="frame">
+  <b>✓ ✓ ✓ ✓ You've got it! The neuron loop in one line:</b>
+  <p style="margin:6px 0">collect signals → leak → cross the tipping point → <b>fire</b> → rest → repeat. Stronger input = <b>more fires</b>, not bigger ones.</p>
+  <p class="note">Then: a "Go deeper" link (the real equation, for the curious) and "Stop 2: coming soon".</p>
+</div>
+</body></html>
