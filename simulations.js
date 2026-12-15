@@ -219,6 +219,41 @@ class HHSimulator {
 
         return { times, voltages, currents, mVars, hVars, nVars };
     }
+
+    // ------------------------------------------------------------------
+    // Live, step-by-step mode (used by Stop 2)
+    // ------------------------------------------------------------------
+
+    /** Put the neuron back at rest, with every gate at its resting value. */
+    reset() {
+        const v = this.params.v_init;
+        this.v = v;
+        this.m = this.alphaM(v) / (this.alphaM(v) + this.betaM(v));
+        this.h = this.alphaH(v) / (this.alphaH(v) + this.betaH(v));
+        this.n = this.alphaN(v) / (this.alphaN(v) + this.betaN(v));
+    }
+
+    /**
+     * Advance the neuron by one time step (same equations as run()).
+     * @param {number} dt  Time step (ms); keep it at 0.02 or smaller
+     * @param {number} I   Input current during this step (uA / cm^2)
+     * @returns {boolean}  true if the voltage crossed 0 mV upwards (a spike) during this step
+     */
+    step(dt = 0.01, I = 0) {
+        if (this.v === undefined) this.reset();
+        const p = this.params;
+        const v = this.v;
+        this.m += (this.alphaM(v) * (1 - this.m) - this.betaM(v) * this.m) * dt;
+        this.h += (this.alphaH(v) * (1 - this.h) - this.betaH(v) * this.h) * dt;
+        this.n += (this.alphaN(v) * (1 - this.n) - this.betaN(v) * this.n) * dt;
+        const I_Na = p.g_na * this.m ** 3 * this.h * (v - p.e_na);
+        const I_K = p.g_k * this.n ** 4 * (v - p.e_k);
+        const I_L = p.g_l * (v - p.e_l);
+        this.iNa = I_Na;
+        this.iK = I_K;
+        this.v = v + ((I - I_Na - I_K - I_L) / p.c_m) * dt;
+        return v < 0 && this.v >= 0;
+    }
 }
 
 // ============================================================================
@@ -325,5 +360,34 @@ class HopfieldNetwork {
         }
 
         return changed;
+    }
+
+    // ------------------------------------------------------------------
+    // One neuron at a time (used by Stop 3, so the visitor can watch each vote)
+    // ------------------------------------------------------------------
+
+    /**
+     * Let neuron i check its links and go with the vote.
+     * @param {number} i  Neuron index
+     * @returns {{changed: boolean, yes: number, no: number}}
+     *   yes / no: the vote, as a number of linked neurons. Links have different strengths, so the
+     *   counts are weighted: yes / (yes + no) is the share of the total push towards firing.
+     */
+    updateNeuron(i) {
+        let activation = 0, pos = 0, neg = 0, linked = 0;
+        for (let j = 0; j < this.N; j++) {
+            const push = this.weights[i][j] * this.state[j];
+            activation += push;
+            if (Math.abs(this.weights[i][j]) > 1e-9) linked++;
+            if (push > 0) pos += push; else neg -= push;
+        }
+        let yes = pos + neg > 0 ? Math.round(linked * pos / (pos + neg)) : 0;
+        if (activation > 0 && yes <= linked / 2) yes = Math.floor(linked / 2) + 1; // keep the shown vote in line with the result
+        if (activation < 0 && yes >= linked / 2) yes = Math.ceil(linked / 2) - 1;
+        const no = linked - yes;
+        const before = this.state[i];
+        if (activation > 0) this.state[i] = 1;
+        else if (activation < 0) this.state[i] = -1;
+        return { changed: this.state[i] !== before, yes, no };
     }
 }

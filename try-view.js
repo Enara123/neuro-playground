@@ -159,7 +159,7 @@
         ctx.fillText(text, left + 5, ty);
     }
 
-    function TryView({ sim }) {
+    function TryView({ sim, onFinish }) {
         sim.reset();
         const p = sim.params;
 
@@ -561,10 +561,11 @@
         }
 
         function showFinish() {
+            if (onFinish) onFinish();
             finish.innerHTML = '';
             const box = NP.ExplanationBox({
                 title: 'Your neuron loop',
-                body: 'This is <strong>your</strong> trace, frozen. Every neuron runs this same loop. Scientists call it the <em>leaky integrate-and-fire</em> model.',
+                body: 'This is <strong>your</strong> trace, frozen. Most neurons in your brain run a loop like this. Scientists call it the <em>leaky integrate-and-fire</em> model.',
                 key: [
                     { color: COLORS.collect, label: 'Collect', text: 'signals add up' },
                     { color: COLORS.leak, label: 'Leak', text: 'it drains between signals' },

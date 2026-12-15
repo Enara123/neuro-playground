@@ -57,4 +57,19 @@ document.addEventListener('DOMContentLoaded', () => {
         }), { threshold: 0.6 });
         document.querySelectorAll('.np-stop').forEach(card => io.observe(card));
     }
+    // 4. Back-to-top button: shows once the intro has scrolled out of view
+    const toTop = document.getElementById('to-top');
+    const hero = document.querySelector('.np-hero');
+    if (toTop && hero && 'IntersectionObserver' in window) {
+        new IntersectionObserver(([e]) => toTop.classList.toggle('is-visible', !e.isIntersecting))
+            .observe(hero);
+    } else if (toTop) {
+        toTop.classList.add('is-visible');
+    }
+    if (toTop) {
+        toTop.addEventListener('click', e => {
+            e.preventDefault();
+            window.scrollTo({ top: 0, behavior: reducedMotion ? 'auto' : 'smooth' });
+        });
+    }
 });
