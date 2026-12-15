@@ -1,0 +1,82 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><title>Stop 2: storyboard</title>
+<style>
+ body{margin:0;background:#f7f5ef;color:#222;font:15px/1.45 "Segoe Print","Comic Sans MS","Bradley Hand",cursive;padding:28px;max-width:1100px}
+ h1{font-size:26px;margin:0 0 4px}.sub{color:#666;margin:0 0 18px;font-size:14px}
+ .frame{border:2.5px solid #222;border-radius:10px;background:#fff;padding:14px;position:relative}
+ .row{display:grid;gap:18px}.lbl{font-weight:bold;margin:24px 0 8px;font-size:17px}
+ .note{color:#c0392b;font-size:13px;margin:6px 0 0}.num{position:absolute;top:-12px;left:-12px;background:#222;color:#fff;border-radius:50%;width:26px;height:26px;text-align:center;line-height:26px;font-size:14px}
+ .ms{display:flex;gap:8px;flex-wrap:wrap;font-size:13px}.ms span{border:1.5px solid #999;border-radius:14px;padding:1px 9px}.ms .ok{border-color:#1a9c5b;color:#1a9c5b;background:#eafaf1}.ms .cur{border-color:#0a8ea0;color:#0a8ea0;font-weight:bold}
+ .btn{display:inline-block;border:2.5px solid #0a8ea0;border-radius:24px;padding:6px 18px;color:#0a8ea0;font-weight:bold}
+ .tog{display:inline-block;border:2px dashed #7d3cff;border-radius:24px;padding:4px 14px;color:#7d3cff;font-size:13px}
+ .tip{background:#fffbe6;border:1.5px dashed #d4a017;border-radius:8px;padding:6px 10px;font-size:13px;margin-top:8px}
+ .key{font-size:13px;display:flex;gap:16px;flex-wrap:wrap;margin-top:6px}
+ .in{color:#0a8ea0;font-weight:bold}.out{color:#7d3cff;font-weight:bold}.jam{color:#c0392b;font-weight:bold}
+ svg text{font-family:inherit}
+</style></head><body>
+<h1>Stop 2: "What is a fire made of?" (sketch)</h1>
+<p class="sub">Same shape as Stop 1: a big heading, a slow sequence to watch, then "Now you try" with missions. New idea: we zoom into one ⚡ and find <b>two kinds of tiny doors</b> in the cell's wall.</p>
+
+<div class="lbl">The heading</div>
+<div class="frame">
+  <div style="font-size:12px;color:#0a8ea0;letter-spacing:1px">STOP 2 · ZOOM INTO ONE FIRE</div>
+  <div style="font-size:28px;font-weight:bold">What is a "fire" made of?</div>
+  <div>Two kinds of tiny <b>doors</b> in the cell's wall, opening and closing in the right order.</div>
+  <p class="note">Bridges from Stop 1: "In Stop 1 a fire was one instant ⚡. Here we slow it down about 1,000 times."</p>
+</div>
+
+<div class="lbl">The picture: a close-up of the cell's wall (used in both sections)</div>
+<div class="frame">
+  <svg viewBox="0 0 760 200" width="100%">
+    <text x="10" y="22" font-size="13" fill="#666">outside the cell</text>
+    <text x="10" y="190" font-size="13" fill="#666">inside the cell (the level from Stop 1)</text>
+    <rect x="0" y="80" width="380" height="36" fill="#f1e6d0" stroke="#b8a27a"/>
+    <!-- in-door open -->
+    <rect x="60" y="76" width="34" height="44" rx="6" fill="#d8f6fa" stroke="#0a8ea0" stroke-width="2.5"/><line x1="77" y1="40" x2="77" y2="150" stroke="#0a8ea0" stroke-width="2" marker-end="url(#a)"/>
+    <circle cx="77" cy="50" r="5" fill="#0a8ea0"/><circle cx="70" cy="62" r="5" fill="#0a8ea0"/>
+    <text x="40" y="140" font-size="12" class="in">in-door (open)</text>
+    <!-- in-door jammed -->
+    <rect x="150" y="76" width="34" height="44" rx="6" fill="#fde2e2" stroke="#c0392b" stroke-width="2.5"/><text x="156" y="104" font-size="18">🔒</text>
+    <text x="128" y="140" font-size="12" class="jam">in-door (jammed)</text>
+    <!-- out-door -->
+    <rect x="250" y="76" width="34" height="44" rx="6" fill="#efe6ff" stroke="#7d3cff" stroke-width="2.5"/><line x1="267" y1="150" x2="267" y2="40" stroke="#7d3cff" stroke-width="2" marker-end="url(#b)"/>
+    <circle cx="267" cy="140" r="5" fill="#7d3cff"/>
+    <text x="232" y="170" font-size="12" class="out">out-door (open)</text>
+    <defs><marker id="a" markerWidth="8" markerHeight="8" refX="4" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8z" fill="#0a8ea0"/></marker><marker id="b" markerWidth="8" markerHeight="8" refX="4" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8z" fill="#7d3cff"/></marker></defs>
+    <!-- trace -->
+    <rect x="420" y="10" width="330" height="180" rx="8" fill="#f2f8f9" stroke="#999"/>
+    <line x1="420" y1="140" x2="750" y2="140" stroke="#bbb" stroke-dasharray="3 4"/><text x="428" y="158" font-size="11" fill="#666">resting</text>
+    <path d="M420 140 L520 140 L530 128 L540 120 L548 100 L555 40 L560 25 L568 60 L580 130 L590 160 L620 152 L660 143 L750 140" fill="none" stroke="#0a8ea0" stroke-width="3"/>
+    <text x="566" y="24" font-size="12" class="in">rush in</text><text x="585" y="95" font-size="12" class="out">rush out</text><text x="600" y="180" font-size="12" fill="#666">dip</text>
+  </svg>
+  <div class="key"><span class="in">● in-doors: fast, let charge rush IN</span><span class="out">● out-doors: slow, let charge rush OUT</span><span class="jam">🔒 jammed: an in-door that just closed and can't reopen yet</span></div>
+  <p class="note">Every door is drawn from the real Hodgkin–Huxley simulation: how open each kind is at that moment. Plain words only; "sodium" and "potassium" are revealed at the very end as a reward.</p>
+</div>
+
+<div class="lbl">Watch a fire, slowly (5 steps, same controls as Stop 1)</div>
+<div class="row" style="grid-template-columns:repeat(5,1fr);font-size:13px">
+  <div class="frame"><span class="num">1</span><b>Rest</b><br>All doors shut. The level is low and calm.</div>
+  <div class="frame"><span class="num">2</span><b>Nudge</b><br>Signals push the level up to the tipping point. A few <span class="in">in-doors</span> creak open.</div>
+  <div class="frame"><span class="num">3</span><b>Rush in</b><br>Each open door opens more doors. Charge floods in and the level <b>shoots up</b>. This is the tipping point explained.</div>
+  <div class="frame"><span class="num">4</span><b>Jam + rush out</b><br>The <span class="in">in-doors</span> jam shut 🔒. The slow <span class="out">out-doors</span> finally open, and the level falls.</div>
+  <div class="frame"><span class="num">5</span><b>Dip + recover</b><br>It overshoots below rest, then settles. Until the jams clear, it <b>can't fire again</b>.</div>
+</div>
+
+<div class="lbl">Now you try (same layout as Stop 1: wall close-up + live trace, Send a signal button)</div>
+<div class="frame">
+  <div class="ms" style="margin-bottom:10px"><span class="cur">① Make it fire</span><span>② Bigger fire?</span><span>③ Fire again!</span><span>④ Block the in-doors</span></div>
+  <div style="display:flex;gap:12px;align-items:center"><span class="btn" style="font-size:17px;padding:9px 26px">⚡ Send a signal</span><span class="tog">🚫 Block in-doors (appears in mission ④)</span></div>
+</div>
+<div class="row" style="grid-template-columns:repeat(4,1fr);margin-top:22px;font-size:13px">
+  <div class="frame"><span class="num">1</span><b>Make it fire</b><div class="tip">One tap isn't enough. <b>Two quick taps</b> tip it over.</div><p class="note">Insight: the in-doors open each other, so once it tips, it goes all the way.</p></div>
+  <div class="frame"><span class="num">2</span><b>Bigger fire?</b><div class="tip">Tap 5 times super fast. Does the fire get bigger?</div><p class="note">Insight: no, every fire is the same height. All or nothing.</p></div>
+  <div class="frame"><span class="num">3</span><b>Fire again!</b><div class="tip">Right after a fire, try to fire again straight away.</div><p class="note">It won't, because the doors are jammed 🔒. Wait a moment, and it works again. Insight: this sets a neuron's speed limit.</p></div>
+  <div class="frame"><span class="num">4</span><b>Block the in-doors</b><div class="tip">Switch on 🚫 and try to make it fire.</div><p class="note">It can't. Insight: this is how the numbing injection at the dentist works: it blocks these doors, so pain signals can't fire.</p></div>
+</div>
+
+<div class="lbl">The ending (like Stop 1)</div>
+<div class="frame">
+  Your own fire, frozen and labelled: <span class="in">rush in</span> → <span class="jam">jam</span> → <span class="out">rush out</span> → dip.<br>
+  Then the reveal: <b>in-doors = sodium channels, out-doors = potassium channels.</b> Hodgkin and Huxley worked this out in 1952 by measuring a squid's giant nerve fibre, and won the Nobel Prize in 1963.
+  <p class="note">Facts checked against the simulation: a single small tap doesn't fire but two quick ones do; every fire peaks at the same height; a second fire within ~10 ms fails; with the in-doors mostly blocked, nothing fires.</p>
+</div>
+</body></html>

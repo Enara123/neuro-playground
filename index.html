@@ -16,6 +16,11 @@
             <div class="logo-icon">Ψ</div>
             <div class="logo-text">NeuroPlayground</div>
         </div>
+        <nav class="np-tour" id="tour" aria-label="Tour stops">
+            <a href="#stop-1" data-stop="1"><span class="np-tour__no">1</span><span class="np-tour__name">Neuron loop</span></a>
+            <a href="#stop-2" data-stop="2"><span class="np-tour__no">2</span><span class="np-tour__name">Inside a fire</span></a>
+            <a href="#stop-3" data-stop="3"><span class="np-tour__no">3</span><span class="np-tour__name">Memory</span></a>
+        </nav>
     </header>
 
     <!-- Intro: what this site is and where it goes. Static, so it shows even before scripts load. -->
@@ -31,7 +36,7 @@
                     </span>
                 </h1>
                 <p class="np-defuse__punchline">= how your brain computes. <strong>Not scary, promise.</strong></p>
-                <p class="np-hero__lead">It all happens in tiny cells called <strong>neurons</strong>. Let's play with them.</p>
+                <p class="np-hero__lead">It starts with tiny cells called <strong>neurons</strong>. Let's play with them.</p>
                 <ul class="np-hero__promise">
                     <li>No maths needed</li>
                     <li>No biology background</li>
@@ -63,7 +68,8 @@
                     <span class="np-stop__sci">Scientists call this the <em>leaky integrate-and-fire model</em>.</span>
                 </a>
             </li>
-            <li class="np-stop np-stop--soon">
+            <li class="np-stop np-stop--current">
+                <a href="#stop-2" class="np-stop__link">
                 <svg class="np-preview np-preview--doors" viewBox="0 0 200 80" aria-hidden="true">
                     <line class="pv-wall" x1="10" y1="40" x2="190" y2="40"/>
                     <rect class="pv-door d1" x="44" y="32" width="16" height="16"/>
@@ -73,23 +79,28 @@
                     <circle class="pv-ion i2" cx="100" cy="70" r="4"/>
                     <circle class="pv-ion i3" cx="148" cy="10" r="4"/>
                 </svg>
-                <span class="np-stop__no">Stop 2 · coming soon</span>
+                <span class="np-stop__no">Stop 2</span>
                 <span class="np-stop__title">What is a "fire" made of?</span>
                 <span class="np-stop__sci">Based on the <em>Hodgkin–Huxley model</em> (Nobel Prize, 1963).</span>
+                </a>
             </li>
-            <li class="np-stop np-stop--soon">
+            <li class="np-stop np-stop--current">
+                <a href="#stop-3" class="np-stop__link">
                 <svg class="np-preview np-preview--memory" viewBox="0 0 200 80" aria-hidden="true" id="memory-preview">
                     <!-- cells are added by network-view.js (a 5x5 "H" that tidies itself) -->
                 </svg>
-                <span class="np-stop__no">Stop 3 · coming soon</span>
+                <span class="np-stop__no">Stop 3</span>
                 <span class="np-stop__title">How do neurons remember?</span>
                 <span class="np-stop__sci">Known as a <em>Hopfield network</em>.</span>
+                </a>
             </li>
         </ol>
     </section>
 
-    <!-- Stop 1 is built by app.js from the shared components. -->
+    <!-- Stops 1, 2 and 3 are built by app.js from the shared components. -->
     <main id="app" class="np-page"></main>
+
+    <a href="#" class="np-to-top" id="to-top" aria-label="Back to top" title="Back to top">↑</a>
 
     <footer class="np-footer">
         Looking for the original three-model version? It's still here: <a href="classic/index.html">NeuroPlayground classic</a>.
@@ -100,6 +111,12 @@
     <script src="neuron-view.js"></script>
     <script src="network-view.js"></script>
     <script src="try-view.js"></script>
+    <script src="hh-wall.js"></script>
+    <script src="hh-sequence.js"></script>
+    <script src="hh-try-view.js"></script>
+    <script src="hop-grid.js"></script>
+    <script src="hop-sequence.js"></script>
+    <script src="hop-try-view.js"></script>
     <script src="intro.js"></script>
     <script src="app.js"></script>
 </body>

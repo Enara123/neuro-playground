@@ -498,3 +498,111 @@
     .np-try__stats { margin-left: 0; }
     .np-try__replay { height: 190px; }
 }
+
+/* ---------- Stop 2: wall close-up (hh-wall.js, hh-sequence.js, hh-try-view.js) ---------- */
+.np-hh__stage {
+    position: relative;
+    height: 280px;
+    background: rgba(0, 0, 0, 0.2);
+    border: 1px solid var(--card-border);
+    border-radius: var(--np-radius);
+    overflow: hidden;
+    margin: 0.75rem 0;
+}
+.np-hh__stage canvas { display: block; width: 100%; height: 100%; }
+.np-in { color: #00f2fe; font-weight: 600; }
+.np-out { color: #a78bfa; font-weight: 600; }
+.np-hh__block { border-color: #64748b; }
+.np-hh__block.is-on { border-color: #f87171; color: #fca5a5; }
+@media (max-width: 640px) {
+    .np-hh__stage { height: 420px; }
+    .np-hh__block { width: 100%; }
+}
+
+/* ---------- Stop 3: grid of neurons (hop-grid.js, hop-sequence.js, hop-try-view.js) ---------- */
+.np-hop__stage { display: flex; justify-content: center; margin: 0.75rem 0; }
+.np-hop {
+    position: relative;
+    width: min(100%, 360px);
+    aspect-ratio: 1;
+    padding-bottom: 2rem; /* room for the vote tally */
+    box-sizing: content-box;
+}
+.np-hop__grid {
+    display: grid;
+    grid-template-columns: repeat(8, 1fr);
+    gap: 4px;
+    width: 100%;
+    height: 100%;
+}
+.np-hop--paint .np-hop__grid { touch-action: none; }
+.np-hop__cell {
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 5px;
+    background: rgba(255, 255, 255, 0.04);
+    padding: 0;
+    transition: background 0.2s, box-shadow 0.2s;
+}
+button.np-hop__cell { cursor: pointer; }
+button.np-hop__cell:hover { border-color: rgba(var(--np-accent-rgb), 0.6); }
+.np-hop__cell.is-on {
+    background: var(--np-accent);
+    box-shadow: 0 0 10px rgba(var(--np-accent-rgb), 0.45);
+}
+.np-hop__cell.is-wrong { outline: 2px solid #f87171; outline-offset: -2px; }
+.np-hop__cell.is-wrong:not(.is-on)::after { content: '✗'; color: #f87171; font-size: 0.8rem; display: grid; place-items: center; height: 100%; }
+.np-hop__cell.is-focus { outline: 3px solid #fff; outline-offset: 1px; z-index: 1; }
+.np-hop__cell.is-flip { animation: np-hop-flip 0.5s ease; }
+@keyframes np-hop-flip { 40% { transform: scale(1.25); box-shadow: 0 0 18px #fff; } }
+.np-hop.is-done .np-hop__cell.is-on, .np-hop__grid.is-done .np-hop__cell.is-on { background: var(--accent-green); box-shadow: 0 0 12px rgba(var(--accent-green-rgb), 0.55); }
+.np-hop.is-mixed .np-hop__cell.is-on { background: #fbbf24; box-shadow: 0 0 10px rgba(251, 191, 36, 0.45); }
+.np-hop__links {
+    position: absolute;
+    inset: 0 0 2rem 0;
+    width: 100%;
+    height: calc(100% - 2rem);
+    pointer-events: none;
+}
+.np-hop__links line { stroke-width: 0.08; stroke-linecap: round; }
+.np-hop.has-focus .np-hop__cell:not(.is-focus) { opacity: 0.45; }
+.np-hop__links .is-together { stroke: #00f5a0; }
+.np-hop__links .is-apart { stroke: #f87171; }
+.np-hop__tally {
+    position: absolute;
+    left: 0; right: 0; bottom: 0;
+    text-align: center;
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+}
+.np-hop__yes { color: #00f5a0; font-weight: 600; }
+.np-hop__no { color: #f87171; font-weight: 600; }
+
+.np-hop-try__body {
+    display: grid;
+    grid-template-columns: minmax(0, 360px) 1fr;
+    gap: 1.5rem;
+    align-items: start;
+    margin: 0.75rem 0;
+}
+.np-hop-try__label { font: 600 0.75rem 'JetBrains Mono', monospace; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-muted); margin-bottom: 0.5rem; }
+.np-hop-try__mems { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-bottom: 1rem; }
+.np-hop-try__mem {
+    display: flex; flex-direction: column; align-items: center; gap: 0.2rem;
+    padding: 0.4rem; border: 1px solid var(--card-border); border-radius: 8px; cursor: pointer; font-size: 0.9rem;
+}
+.np-hop-try__mem:hover { border-color: var(--np-accent); }
+.np-hop__thumb { display: grid; grid-template-columns: repeat(8, 5px); gap: 1px; }
+.np-hop__thumb span { width: 5px; height: 5px; background: rgba(255, 255, 255, 0.08); border-radius: 1px; }
+.np-hop__thumb span.is-on { background: var(--np-accent); }
+.np-hop__thumb.is-big { grid-template-columns: repeat(8, 12px); gap: 2px; }
+.np-hop__thumb.is-big span { width: 12px; height: 12px; border-radius: 2px; }
+.np-hop-try__status { color: var(--text-secondary); margin-bottom: 1rem; }
+.np-hop-try__status strong { color: var(--text-primary); }
+.np-hop-try__store { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.np-hop-try__recap { display: flex; align-items: center; gap: 1rem; margin: 1rem 0; flex-wrap: wrap; }
+.np-hop-try__step { display: flex; flex-direction: column; align-items: center; gap: 0.35rem; font-size: 0.85rem; color: var(--text-secondary); }
+.np-hop-try__arrow { font-size: 1.5rem; color: var(--text-muted); }
+@media (max-width: 640px) {
+    .np-hop-try__body { grid-template-columns: 1fr; justify-items: center; }
+    .np-hop-try__side { width: 100%; }
+}
