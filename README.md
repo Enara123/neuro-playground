@@ -1,80 +1,56 @@
 # 🧠 NeuroPlayground
 
-An interactive computational neuroscience playground built as a personal project to explore how **AI agents** work — specifically Google DeepMind's **Gemini** — by pairing it with a genuine curiosity in computational neuroscience.
+**A hands-on, jargon-free introduction to computational neuroscience.** Watch a neuron fire, zoom inside a single spike, and see how a team of neurons remembers, then try each one yourself.
 
-## 🧪 The Experiment
+**▶ Live demo: [neuro-playground.vercel.app](https://neuro-playground.vercel.app)**
 
-This project was not just about neuroscience. It was about **understanding how an AI coding agent reasons, plans, and builds software** when given a high-level goal rather than specific instructions.
-
-The prompt was simple: *"I'm interested in learning computational neuroscience. I come from a software engineering background. What are some simple projects I can do?"*
-
-From that single question, Gemini proposed a learning roadmap, designed an architecture, generated all the code, added beginner explanations, and even published this repository — with minimal manual input.
-
-## 🎯 The Problem It Solves
-
-Computational neuroscience sits at the intersection of biology, physics, and mathematics. For a curious beginner, the subject can feel intimidating fast — dense equations, unfamiliar terminology, and a lack of hands-on tools to build intuition.
-
-**NeuroPlayground aims to fix that** by:
-
-- Replacing jargon with plain-English analogies (especially for software engineers)
-- Making every model *interactive* — tweak a parameter and see the effect instantly
-- Annotating every chart so you always know what you're looking at
-- Providing guided experiments so you know where to start
-
-## 🔬 What's Inside
-
-Three classic models, each building on the last:
-
-### 1. Leaky Integrate-and-Fire (LIF) Neuron
-The "Hello World" of computational neuroscience. A neuron is modelled as an RC electrical circuit — incoming current charges a capacitor (the membrane), and when voltage hits a threshold, the neuron fires a spike and resets. Simple, fast, and foundational.
-
-**Key insight:** The *rate* of spikes encodes signal intensity. More input → more spikes per second.
-
-### 2. Hodgkin-Huxley Model
-The Nobel Prize-winning biophysical model. Instead of a manual reset, this model simulates the actual sodium (Na⁺) and potassium (K⁺) ion channel gates that generate and terminate spikes automatically. Four coupled differential equations, solved in real time.
-
-**Key insight:** A spike is a self-resetting cascade — sodium channels open to drive the spike up, then potassium channels open to pull it back down.
-
-### 3. Hopfield Network (Associative Memory)
-A recurrent neural network that stores binary patterns using Hebbian learning. Feed it a corrupted or incomplete pattern and it iteratively reconstructs the original — just like human associative memory.
-
-**Key insight:** Memory lives in the *weights* between neurons, not in any single neuron. Recall is an energy minimisation process.
-
-## 🚀 Running Locally
-
-No build step needed. Just open `index.html` in any modern browser.
-
-```bash
-# Or serve it with any static file server, e.g.:
-npx serve .
-```
-
-Then visit [http://localhost:3000](http://localhost:3000).
-
-## 🛠️ Tech Stack
-
-- **HTML / CSS / Vanilla JS** — no frameworks, no build tools
-- **[Chart.js](https://www.chartjs.org/)** (via CDN) — for real-time interactive plots
-- **Euler integration** — for solving the differential equations in the browser
-
-The simulation engines (`LIFSimulator`, `HHSimulator`, `HopfieldNetwork`) are also exposed on the browser `window` object, so you can open DevTools and run your own experiments directly in the console.
-
-## 📁 Project Structure
-
-```
-neuro-playground/
-├── index.html       # Layout, tabs, controls, and chart containers
-├── style.css        # Dark glassmorphic theme and component styles
-├── simulations.js   # Mathematical simulation engines (LIF, HH, Hopfield)
-└── ui.js            # Event bindings, Chart.js visualisations, canvas grid
-```
-
-## 💡 Acknowledgements
-
-This project was fully designed and coded by **[Gemini (Google DeepMind)](https://deepmind.google/)**, an AI coding agent, in response to a conversational prompt. The human's role was to provide direction, review plans, and give feedback on the output.
-
-It serves as a real-world example of what AI-assisted learning and development looks like today.
+It's also an experiment in **directing an AI coding agent**. I built it twice: first with a one-line prompt, then with a brief, sketches, small reviewed steps and a fact-check. The difference between the two versions is what I learned.
 
 ---
 
-*Made with curiosity. Powered by AI.*
+## The tour
+
+No maths, biology or physics needed. Each stop teaches one idea: first you watch it in slow motion, then you play with it in short missions.
+
+1. **When does a neuron fire?** Be the incoming signals: tap to fill a neuron, watch it leak, make it fire. *(Leaky integrate-and-fire)*
+2. **What is a "fire" made of?** Watch the tiny "doors" in the cell wall open, jam and close, then block them like a dentist's anaesthetic. *(Hodgkin–Huxley, Nobel Prize 1963)*
+3. **How do neurons remember?** Smudge a picture and watch 64 neurons vote it back into a memory, then overload them. *(Hopfield network, Nobel Prize 2024)*
+
+Every animation and mission runs on the real model, not a canned animation, and every claim on the page was fact-checked ([docs/FACTCHECK.md](docs/FACTCHECK.md)).
+
+## Two versions, two ways of working with an agent
+
+**Version 1 (Gemini / Antigravity, one prompt).** I asked: *"I'm interested in computational neuroscience. What simple projects can I do?"* and let the agent design and build everything. It worked, but it was rough: three disconnected tabs of sliders and charts, jargon on every screen, and a review later found four scientifically wrong or misleading explanations. That version is still here: [classic/](classic/index.html).
+
+**Version 2 (Claude, directed).** I treated the agent like a capable colleague who needs a clear brief:
+
+1. **Brief first.** I wrote down the audience (complete beginners), what "done" means (understand the site in 10 seconds, explain the loop after 5 minutes) and what's out of scope ([docs/BRIEF.md](docs/BRIEF.md)).
+2. **Sketches before code.** For each section I asked for 2–3 rough options, picked one and changed it before anything was built ([mockups/](mockups/)).
+3. **Small steps, each reviewed.** One feature per step, checked in the browser by me, with my feedback driving the next step ("too fast", "too much text", "this chart doesn't explain anything").
+4. **Verify, don't trust.** Every mission claim was tested against the simulation, and the text was fact-checked against a textbook. Ten sentences were corrected.
+5. **Keep a record.** [LOG.md](LOG.md) has every step: what I asked, what the agent did, and what I decided.
+
+## My role
+
+- **I owned:** the goal and audience, the teaching approach (watch first, then play; one idea per stop; no jargon until the end), every design decision and change of direction, reviewing each step, and deciding when it was good enough to ship.
+- **The agent owned:** writing the code, proposing sketches and options, running the simulations to check claims, and the first draft of the fact-check.
+
+## What I learned
+
+- **About agents:** a vague prompt gets you a plausible-looking but shallow result. A brief with an audience and "done" criteria, plus small reviewed steps, gets you something you'd actually ship.
+- **About verification:** the agent's first explanations sounded confident and were sometimes wrong. Checking against the model and a textbook is not optional.
+- **About teaching:** if a visual needs a paragraph to explain it, the visual is wrong. Cutting text made the site clearer every time.
+
+## Run it locally
+
+No build step. Open `index.html` in a browser, or serve the folder:
+
+```bash
+npx serve .
+```
+
+Built with plain HTML, CSS and JavaScript (canvas and SVG), no frameworks. Curious? The models are on `window` (`neuron`, `hhNeuron`, `memoryNet`), so you can poke them from DevTools.
+
+## Sources
+
+Gerstner, Kistler, Naud & Paninski, *[Neuronal Dynamics](https://neuronaldynamics.epfl.ch/)* (chapters 1, 2 and 17), Hodgkin & Huxley (1952) and Hopfield (1982). Full list in [docs/references.md](docs/references.md).
