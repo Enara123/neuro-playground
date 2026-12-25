@@ -1,30 +1,24 @@
 /**
  * Intro section behaviour:
- *   1. The scary title "defuses" itself once, shortly after the page loads.
- *   2. The clickable neuron network is drawn beside the title.
- *   3. Stop-card previews play on hover, or when scrolled into view on touch screens.
+ *   1. The neuron picture plays a signal (see hero-neuron.js).
+ *   2. Stop-card previews play on hover, or when scrolled into view on touch screens.
  */
 document.addEventListener('DOMContentLoaded', () => {
     'use strict';
 
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-    // 1. Title: split the two words and show what they mean
-    const defuse = document.getElementById('defuse');
-    if (defuse) {
-        if (reducedMotion) defuse.closest('.np-hero').classList.add('is-defused');
-        else setTimeout(() => defuse.closest('.np-hero').classList.add('is-defused'), 1400);
+    // 1. The neuron picture: plays a signal through a neuron and its network
+    const figure = document.getElementById('hero-neuron');
+    if (figure && window.NP && NP.HeroNeuron) {
+        NP.HeroNeuron({
+            figure,
+            captions: [...document.querySelectorAll('.np-hn__cap')],
+            tourButton: document.getElementById('hero-tour'),
+        });
     }
 
-    // 2. Network
-    const networkBox = document.getElementById('hero-network');
-    if (networkBox && window.NP && NP.NetworkView) {
-        const net = NP.NetworkView();
-        networkBox.prepend(net.el);
-        net.start();
-    }
-
-    // 3a. Stop 3 preview: a 5x5 "H" where a few cells start wrong and get fixed
+    // 2a. Stop 3 preview: a 5x5 "H" where a few cells start wrong and get fixed
     const memory = document.getElementById('memory-preview');
     if (memory) {
         const H = [
@@ -50,14 +44,14 @@ document.addEventListener('DOMContentLoaded', () => {
         }));
     }
 
-    // 3b. Touch screens can't hover, so play each preview when it scrolls into view
+    // 2b. Touch screens can't hover, so play each preview when it scrolls into view
     if (window.matchMedia('(hover: none)').matches && 'IntersectionObserver' in window) {
         const io = new IntersectionObserver(entries => entries.forEach(e => {
             e.target.classList.toggle('is-playing', e.isIntersecting);
         }), { threshold: 0.6 });
         document.querySelectorAll('.np-stop').forEach(card => io.observe(card));
     }
-    // 4. Back-to-top button: shows once the intro has scrolled out of view
+    // 3. Back-to-top button: shows once the intro has scrolled out of view
     const toTop = document.getElementById('to-top');
     const hero = document.querySelector('.np-hero');
     if (toTop && hero && 'IntersectionObserver' in window) {
