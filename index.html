@@ -22,35 +22,34 @@
         </nav>
     </header>
 
-    <!-- Intro: what this site is and where it goes. Static, so it shows even before scripts load. -->
+    <!-- Intro: what a neuron is, shown with a picture that plays a signal. Static text, so it reads even before scripts load. -->
     <section class="np-hero" aria-labelledby="hero-title">
-        <div class="np-hero__top">
-            <div class="np-hero__text">
-                <p class="np-hero__eyebrow">A friendly, hands-on guide</p>
-                <h1 id="hero-title" class="np-hero__title">
-                    <span class="np-hero__pre">Introduction to</span>
-                    <span class="np-defuse" id="defuse">
-                        <span class="np-defuse__word">Computational<span class="np-defuse__label">how it computes</span></span>
-                        <span class="np-defuse__word">Neuroscience<span class="np-defuse__label">the brain</span></span>
-                    </span>
-                </h1>
-                <p class="np-defuse__punchline">= how your brain computes. <strong>Not scary, promise.</strong></p>
-                <p class="np-hero__lead">It starts with tiny cells called <strong>neurons</strong>. Let's play with them.</p>
-                <ul class="np-hero__promise">
-                    <li>No maths needed</li>
-                    <li>No biology background</li>
-                    <li>About 5 minutes per stop</li>
-                </ul>
-                <a class="np-hero__cta" href="#stop-1">Start with one neuron →</a>
-            </div>
-            <figure class="np-hero__network" id="hero-network">
-                <!-- network-view.js draws a clickable network of neurons here -->
-                <figcaption>Click a neuron. This is how your brain talks.</figcaption>
-            </figure>
+        <div class="np-hero__text">
+            <p class="np-hero__eyebrow">A hands-on intro to computational neuroscience</p>
+            <h1 id="hero-title" class="np-hero__title">Learn how your brain works by playing with its cells</h1>
+            <p class="np-hero__lead">A neuron is a tiny brain cell that passes messages. Every thought and memory you have is neurons messaging each other.</p>
+            <a class="np-hero__cta np-hero__cta--big" id="hero-tour" href="#stops">See the tour</a>
+            <p class="np-hero__note">No maths or biology needed. About 5 minutes per stop.</p>
         </div>
+        <div class="np-hn">
+            <figure class="np-hn__picture" id="hero-neuron">
+                <!-- hero-neuron.js draws the neuron and its network here -->
+            </figure>
+            <ol class="np-hn__labels">
+                <li class="np-hn__head">This is a neuron.</li>
+                <li class="np-hn__cap np-hn__cap--1"><span class="np-hn__cap-title"><span class="np-hn__num">1</span>It listens</span><span class="np-hn__cap-text">Branches pick up signals.</span></li>
+                <li class="np-hn__cap np-hn__cap--2"><span class="np-hn__cap-title"><span class="np-hn__num">2</span>It decides</span><span class="np-hn__cap-text">The body adds them up. Enough, and it fires.</span></li>
+                <li class="np-hn__cap np-hn__cap--3"><span class="np-hn__cap-title"><span class="np-hn__num">3</span>It passes it on</span><span class="np-hn__cap-text">A pulse sets off the next ones.</span></li>
+                <li class="np-hn__cap np-hn__cap--4 np-hn__head">Connect billions and you get a mind.</li>
+            </ol>
+        </div>
+    </section>
 
+    <!-- The three stops -->
+    <section class="np-intro-stops" id="stops" aria-labelledby="stops-title">
+        <h2 id="stops-title" class="np-intro-stops__title">See how it works by playing with three working models.</h2>
         <ol class="np-stops">
-            <li class="np-stop np-stop--current">
+            <li class="np-stop">
                 <a href="#stop-1" class="np-stop__link">
                     <svg class="np-preview np-preview--fire" viewBox="0 0 200 80" aria-hidden="true">
                         <defs><clipPath id="pv-clip"><circle cx="100" cy="40" r="27"/></clipPath></defs>
@@ -62,38 +61,41 @@
                         <circle class="pv-in" cx="10" cy="40" r="4"/>
                         <circle class="pv-out" cx="130" cy="40" r="5"/>
                     </svg>
-                    <span class="np-stop__no">Stop 1 · start here</span>
+                    <span class="np-stop__no">Stop 1 · Neuron loop</span>
                     <span class="np-stop__title">When does a neuron fire?</span>
-                    <span class="np-stop__sci">Scientists call this the <em>leaky integrate-and-fire model</em>.</span>
+                    <span class="np-stop__text">Tap to find its tipping point.</span>
                 </a>
             </li>
-            <li class="np-stop np-stop--current">
+            <li class="np-stop">
                 <a href="#stop-2" class="np-stop__link">
-                <svg class="np-preview np-preview--doors" viewBox="0 0 200 80" aria-hidden="true">
-                    <line class="pv-wall" x1="10" y1="40" x2="190" y2="40"/>
-                    <rect class="pv-door d1" x="44" y="32" width="16" height="16"/>
-                    <rect class="pv-door d2" x="92" y="32" width="16" height="16"/>
-                    <rect class="pv-door d3" x="140" y="32" width="16" height="16"/>
-                    <circle class="pv-ion i1" cx="52" cy="10" r="4"/>
-                    <circle class="pv-ion i2" cx="100" cy="70" r="4"/>
-                    <circle class="pv-ion i3" cx="148" cy="10" r="4"/>
-                </svg>
-                <span class="np-stop__no">Stop 2</span>
-                <span class="np-stop__title">What is a "fire" made of?</span>
-                <span class="np-stop__sci">Based on the <em>Hodgkin–Huxley model</em> (Nobel Prize, 1963).</span>
+                    <svg class="np-preview np-preview--doors" viewBox="0 0 200 80" aria-hidden="true">
+                        <line class="pv-wall" x1="10" y1="40" x2="190" y2="40"/>
+                        <rect class="pv-door d1" x="44" y="32" width="16" height="16"/>
+                        <rect class="pv-door d2" x="92" y="32" width="16" height="16"/>
+                        <rect class="pv-door d3" x="140" y="32" width="16" height="16"/>
+                        <circle class="pv-ion i1" cx="52" cy="10" r="4"/>
+                        <circle class="pv-ion i2" cx="100" cy="70" r="4"/>
+                        <circle class="pv-ion i3" cx="148" cy="10" r="4"/>
+                    </svg>
+                    <span class="np-stop__no">Stop 2 · Inside a fire</span>
+                    <span class="np-stop__title">What is a "fire" made of?</span>
+                    <span class="np-stop__text">Watch tiny doors open and close.</span>
                 </a>
             </li>
-            <li class="np-stop np-stop--current">
+            <li class="np-stop">
                 <a href="#stop-3" class="np-stop__link">
-                <svg class="np-preview np-preview--memory" viewBox="0 0 200 80" aria-hidden="true" id="memory-preview">
-                    <!-- cells are added by network-view.js (a 5x5 "H" that tidies itself) -->
-                </svg>
-                <span class="np-stop__no">Stop 3</span>
-                <span class="np-stop__title">How do neurons remember?</span>
-                <span class="np-stop__sci">Known as a <em>Hopfield network</em>.</span>
+                    <svg class="np-preview np-preview--memory" viewBox="0 0 200 80" aria-hidden="true" id="memory-preview">
+                        <!-- cells are added by intro.js (a 5x5 "H" that tidies itself) -->
+                    </svg>
+                    <span class="np-stop__no">Stop 3 · Memory</span>
+                    <span class="np-stop__title">How do neurons remember?</span>
+                    <span class="np-stop__text">Smudge a picture. They rebuild it.</span>
                 </a>
             </li>
         </ol>
+        <div class="np-intro-stops__start">
+            <a class="np-hero__cta" href="#stop-1">Start with one neuron →</a>
+        </div>
     </section>
 
     <!-- Stops 1, 2 and 3 are built by app.js from the shared components. -->
@@ -108,7 +110,6 @@
     <script src="simulations.js"></script>
     <script src="components.js"></script>
     <script src="neuron-view.js"></script>
-    <script src="network-view.js"></script>
     <script src="try-view.js"></script>
     <script src="hh-wall.js"></script>
     <script src="hh-sequence.js"></script>
@@ -116,6 +117,7 @@
     <script src="hop-grid.js"></script>
     <script src="hop-sequence.js"></script>
     <script src="hop-try-view.js"></script>
+    <script src="hero-neuron.js"></script>
     <script src="intro.js"></script>
     <script src="app.js"></script>
 </body>
